@@ -1,0 +1,50 @@
+name: linux-clipboard
+base: core22
+version: '1.0.0'
+summary: Clipboard history manager
+description: |
+  Linux Clipboard monitors your system clipboard and maintains a history of all 
+  copied text, displaying them in a simple list interface for easy reference 
+  and retrieval.
+
+grade: stable
+confinement: strict
+
+architectures:
+  - build-on: amd64
+
+apps:
+  linux-clipboard:
+    command: linux-clipboard/linux-clipboard --no-sandbox
+    extensions: [gnome]
+    plugs:
+      - home
+      - network
+      - unity7
+      - x11
+      - wayland
+      - desktop
+      - desktop-legacy
+
+parts:
+  linux-clipboard:
+    plugin: nil
+    source: .
+    build-packages:
+      - nodejs
+      - npm
+    override-build: |
+      npm install
+      npx electron-builder --linux dir
+      mkdir -p $SNAPCRAFT_PART_INSTALL/linux-clipboard
+      cp -r dist/linux-unpacked/* $SNAPCRAFT_PART_INSTALL/linux-clipboard/
+    stage-packages:
+      - libgtk-3-0
+      - libnotify4
+      - libnss3
+      - libxss1
+      - libxtst6
+      - xdg-utils
+      - libatspi2.0-0
+      - libuuid1
+      - libsecret-1-0

@@ -1,0 +1,47 @@
+{
+  "name": "linux-clipboard",
+  "version": "1.1.0",
+  "description": "Clipboard history manager",
+  "main": "main.js",
+  "homepage": "https://linuxclipboard.go",
+  "author": {
+    "name": "Linux Clipboard",
+    "email": "edlimaa.dev@gmail.com"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:linux": "electron-builder --linux"
+  },
+  "keywords": [],
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^39.2.7",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "uuid": "^13.0.0"
+  },
+  "build": {
+    "appId": "com.linuxclipboard.app",
+    "productName": "Linux Clipboard",
+    "linux": {
+      "target": ["deb", "snap"],
+      "icon": "icon.png",
+      "category": "Utility",
+      "maintainer": "Linux Clipboard <edlimaa.dev@gmail.com>"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer.js",
+      "index.html",
+      "styles.css",
+      "storage-manager.js",
+      "window-manager.js",
+      "shortcuts-manager.js",
+      "icon.png"
+    ]
+  }
+}

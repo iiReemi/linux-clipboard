@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Linux Clipboard</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-left">
+        <button class="btn-back" id="backBtn" style="display: none;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <h1 class="app-title" id="pageTitle">Área de Transferência</h1>
+      </div>
+      <div class="header-right">
+        <button class="btn-clear-all" id="clearAllBtn">Limpar</button>
+        <button class="btn-settings" id="settingsBtn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+    
+    <!-- Content Area - History -->
+    <main class="content-area" id="contentArea">
+      <!-- Cards will be rendered here dynamically -->
+    </main>
+    
+    <!-- Settings Area -->
+    <main class="settings-area" id="settingsArea" style="display: none;">
+      <div class="settings-section">
+        <h2 class="settings-section-title">Atalho Global</h2>
+        <p class="settings-description">Clique no campo abaixo e pressione a combinação de teclas desejada para mostrar/ocultar o aplicativo.</p>
+        <div class="shortcut-recorder" id="shortcutRecorder">
+          <span class="shortcut-display" id="shortcutDisplay">Control+CapsLock</span>
+          <span class="shortcut-hint" id="shortcutHint">Clique para alterar</span>
+        </div>
+      </div>
+      
+      <div class="settings-section">
+        <h2 class="settings-section-title">Inicialização</h2>
+        <label class="checkbox-container">
+          <input type="checkbox" id="autoStartCheckbox">
+          <span class="checkbox-label">Iniciar com o sistema</span>
+        </label>
+      </div>
+      
+      <div class="settings-section">
+        <h2 class="settings-section-title">Histórico</h2>
+        <p class="settings-description">Quantidade máxima de itens salvos no histórico (5 a 500).</p>
+        <div class="max-history-control">
+          <input type="number" id="maxHistoryInput" min="5" max="500" value="50" class="input-number">
+          <button class="btn-save-max" id="saveMaxHistoryBtn">Salvar</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  
+  <script src="renderer.js"></script>
+</body>
+</html>
